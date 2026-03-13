@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>ejercicio Cafeteria.html</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta name="generator" content="SynEdit HTML exporter" />
+<style type="text/css">
+<!--
+body { color: #000000; background-color: #FFFFFF; }
+.cpp1-assembler { color: #0000FF; }
+.cpp1-character { color: #000000; }
+.cpp1-comment { color: #0078D7; font-style: italic; }
+.cpp1-float { color: #800080; }
+.cpp1-hexadecimal { color: #800080; }
+.cpp1-identifier { color: #000000; }
+.cpp1-illegalchar { color: #000000; }
+.cpp1-number { color: #800080; }
+.cpp1-octal { color: #800080; }
+.cpp1-preprocessor { color: #008000; }
+.cpp1-reservedword { color: #000000; font-weight: bold; }
+.cpp1-space { background-color: #FFFFFF; color: #000000; }
+.cpp1-string { color: #0000FF; font-weight: bold; }
+.cpp1-symbol { color: #FF0000; font-weight: bold; }
+-->
+</style>
+</head>
+<body>
+<pre>
+<code><span style="font: 10pt Consolas;"><span class="cpp1-preprocessor">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+</span><span class="cpp1-reservedword">using</span><span class="cpp1-space"> </span><span class="cpp1-reservedword">namespace</span><span class="cpp1-space"> std</span><span class="cpp1-symbol">;
+</span><span class="cpp1-reservedword">const</span><span class="cpp1-space"> </span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> MAX </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-number">50</span><span class="cpp1-symbol">;</span><span class="cpp1-space"> </span><span class="cpp1-comment">//L&iacute;mite para los pedidos que se podr&aacute;n guardar
+
+// Estructura para guardar los datos de cada pedido
+</span><span class="cpp1-reservedword">struct</span><span class="cpp1-space"> Pedido </span><span class="cpp1-symbol">{
+</span><span class="cpp1-space">    </span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> id</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    string cliente</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    string producto</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">	</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> cantidad</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    </span><span class="cpp1-reservedword">float</span><span class="cpp1-space"> precio</span><span class="cpp1-symbol">;
+};
+</span><span class="cpp1-identifier">Pedido pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">MAX</span><span class="cpp1-symbol">];</span><span class="cpp1-space"> </span><span class="cpp1-comment">//Vector para los pedidos
+</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> total </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-number">10</span><span class="cpp1-symbol">;</span><span class="cpp1-space"> </span><span class="cpp1-comment">//Guarda cuantos pedidos existen actualmente
+
+//FUNCIONES
+</span><span class="cpp1-reservedword">void</span><span class="cpp1-space"> registrarPedido</span><span class="cpp1-symbol">()</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{
+</span><span class="cpp1-space">    </span><span class="cpp1-reservedword">if</span><span class="cpp1-symbol">(</span><span class="cpp1-identifier">total </span><span class="cpp1-symbol">&gt;=</span><span class="cpp1-space"> MAX</span><span class="cpp1-symbol">)</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{</span><span class="cpp1-space"> </span><span class="cpp1-comment">//Verifica si el vector est&aacute; lleno
+</span><span class="cpp1-space">        cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;L&iacute;mite de pedidos alcanzado&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">        </span><span class="cpp1-reservedword">return</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    </span><span class="cpp1-symbol">}
+</span><span class="cpp1-space">    </span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> nuevoID</span><span class="cpp1-symbol">;</span><span class="cpp1-space"> </span><span class="cpp1-comment">//Se guardar&aacute; el ID que se ingrese 
+</span><span class="cpp1-space">    </span><span class="cpp1-reservedword">bool</span><span class="cpp1-space"> repetido</span><span class="cpp1-symbol">;</span><span class="cpp1-space"> </span><span class="cpp1-comment">//Para saber si el ID ya existe o todav&iacute;a no
+
+</span><span class="cpp1-space">    </span><span class="cpp1-reservedword">do</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{</span><span class="cpp1-space"> </span><span class="cpp1-comment">//Ciclo mientras el ID sea repetido
+</span><span class="cpp1-space">        repetido </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-reservedword">false</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">        cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Ingrese el ID: &quot;</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">        cin </span><span class="cpp1-symbol">&gt;&gt;</span><span class="cpp1-space"> nuevoID</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">        </span><span class="cpp1-reservedword">for</span><span class="cpp1-symbol">(</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> i </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space"> i </span><span class="cpp1-symbol">&lt;</span><span class="cpp1-space"> total</span><span class="cpp1-symbol">;</span><span class="cpp1-space"> i</span><span class="cpp1-symbol">++)</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{</span><span class="cpp1-space"> </span><span class="cpp1-comment">//Recorre los pedidos que ya existen
+</span><span class="cpp1-space">            </span><span class="cpp1-reservedword">if</span><span class="cpp1-symbol">(</span><span class="cpp1-identifier">pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">i</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">id </span><span class="cpp1-symbol">==</span><span class="cpp1-space"> nuevoID</span><span class="cpp1-symbol">)</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{</span><span class="cpp1-space"> </span><span class="cpp1-comment">//Compara los IDs existentes con el ID ingresado
+</span><span class="cpp1-space">                cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;ID ya existente, ingrese otro.&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">                repetido </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-reservedword">true</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">                </span><span class="cpp1-reservedword">break</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">            </span><span class="cpp1-symbol">}
+</span><span class="cpp1-space">        </span><span class="cpp1-symbol">}
+</span><span class="cpp1-space">    </span><span class="cpp1-symbol">}</span><span class="cpp1-space"> </span><span class="cpp1-reservedword">while</span><span class="cpp1-symbol">(</span><span class="cpp1-identifier">repetido</span><span class="cpp1-symbol">);
+
+</span><span class="cpp1-space">    pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">total</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">id </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> nuevoID</span><span class="cpp1-symbol">;</span><span class="cpp1-space"> </span><span class="cpp1-comment">//Guarda el ID v&aacute;lido despu&eacute;s de verificar si no se repite
+</span><span class="cpp1-space">    cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Cliente: &quot;</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    cin </span><span class="cpp1-symbol">&gt;&gt;</span><span class="cpp1-space"> pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">total</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">cliente</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    
+    cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Producto: &quot;</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    cin </span><span class="cpp1-symbol">&gt;&gt;</span><span class="cpp1-space"> pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">total</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">producto</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">    cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Cantidad: &quot;</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    cin </span><span class="cpp1-symbol">&gt;&gt;</span><span class="cpp1-space"> pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">total</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">cantidad</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">    cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Precio: &quot;</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    cin </span><span class="cpp1-symbol">&gt;&gt;</span><span class="cpp1-space"> pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">total</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">precio</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">    total</span><span class="cpp1-symbol">++;</span><span class="cpp1-space"> </span><span class="cpp1-comment">//Aumenta el contador de pedidos registrados
+
+</span><span class="cpp1-space">    cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Pedido registrado exitosamente&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+}
+
+</span><span class="cpp1-reservedword">void</span><span class="cpp1-space"> mostrarPedidos</span><span class="cpp1-symbol">()</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{
+</span><span class="cpp1-space">    cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;======== LISTA DE PEDIDOS ========&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">    </span><span class="cpp1-reservedword">for</span><span class="cpp1-symbol">(</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> i </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space"> i </span><span class="cpp1-symbol">&lt;</span><span class="cpp1-space"> total</span><span class="cpp1-symbol">;</span><span class="cpp1-space"> i</span><span class="cpp1-symbol">++)</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{</span><span class="cpp1-space"> </span><span class="cpp1-comment">//Bucle for para recorrer todos los pedidos
+</span><span class="cpp1-space">        cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;ID: &quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">i</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">id </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">        cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Cliente: &quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">i</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">cliente </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">        cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Producto: &quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">i</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">producto </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">        cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Cantidad: &quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">i</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">cantidad </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">        cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Precio: $&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">i</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">precio </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">        cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Total: $&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">i</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">cantidad </span><span class="cpp1-symbol">*</span><span class="cpp1-space"> pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">i</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">precio </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;</span><span class="cpp1-comment">//Se multiplica la cantidad por el precio para saber el total
+</span><span class="cpp1-space">        cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;=================================&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    </span><span class="cpp1-symbol">}
+</span><span class="cpp1-space">    cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+}
+</span><span class="cpp1-reservedword">void</span><span class="cpp1-space"> buscarPedido</span><span class="cpp1-symbol">()</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{
+</span><span class="cpp1-space">    </span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> id</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    </span><span class="cpp1-reservedword">bool</span><span class="cpp1-space"> encontrado </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-reservedword">false</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">    cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Ingrese ID del pedido que desea buscar: &quot;</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    cin </span><span class="cpp1-symbol">&gt;&gt;</span><span class="cpp1-space"> id</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">    </span><span class="cpp1-reservedword">for</span><span class="cpp1-symbol">(</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> i </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space"> i </span><span class="cpp1-symbol">&lt;</span><span class="cpp1-space"> total</span><span class="cpp1-symbol">;</span><span class="cpp1-space"> i</span><span class="cpp1-symbol">++)</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{</span><span class="cpp1-space"> </span><span class="cpp1-comment">//Recorre todos los pedidos
+</span><span class="cpp1-space">        </span><span class="cpp1-reservedword">if</span><span class="cpp1-symbol">(</span><span class="cpp1-identifier">pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">i</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">id </span><span class="cpp1-symbol">==</span><span class="cpp1-space"> id</span><span class="cpp1-symbol">)</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{</span><span class="cpp1-space"> </span><span class="cpp1-comment">//Para ver si el ID coincide
+
+</span><span class="cpp1-space">            cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Pedido encontrado&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">            cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Cliente: &quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">i</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">cliente </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">            cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Producto: &quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">i</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">producto </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">            cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Cantidad: &quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">i</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">cantidad </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">            cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Precio: $&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">i</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">precio </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">            encontrado </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-reservedword">true</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">        </span><span class="cpp1-symbol">}
+</span><span class="cpp1-space">    </span><span class="cpp1-symbol">}
+</span><span class="cpp1-space">    </span><span class="cpp1-reservedword">if</span><span class="cpp1-symbol">(!</span><span class="cpp1-identifier">encontrado</span><span class="cpp1-symbol">)</span><span class="cpp1-space"> </span><span class="cpp1-comment">//Si el ID no coincide
+</span><span class="cpp1-space">        cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Pedido no encontrado&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">        cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+}
+
+</span><span class="cpp1-reservedword">void</span><span class="cpp1-space"> modificarPedido</span><span class="cpp1-symbol">()</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{
+</span><span class="cpp1-space">    </span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> id</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">    cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Ingrese ID del pedido a modificar: &quot;</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    cin </span><span class="cpp1-symbol">&gt;&gt;</span><span class="cpp1-space"> id</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">    </span><span class="cpp1-reservedword">for</span><span class="cpp1-symbol">(</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> i </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space"> i </span><span class="cpp1-symbol">&lt;</span><span class="cpp1-space"> total</span><span class="cpp1-symbol">;</span><span class="cpp1-space"> i</span><span class="cpp1-symbol">++)</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{
+</span><span class="cpp1-space">        </span><span class="cpp1-reservedword">if</span><span class="cpp1-symbol">(</span><span class="cpp1-identifier">pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">i</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">id </span><span class="cpp1-symbol">==</span><span class="cpp1-space"> id</span><span class="cpp1-symbol">)</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{
+
+</span><span class="cpp1-space">            cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Nuevo cliente: &quot;</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">            cin </span><span class="cpp1-symbol">&gt;&gt;</span><span class="cpp1-space"> pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">i</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">cliente</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">            cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Nuevo producto: &quot;</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">            cin </span><span class="cpp1-symbol">&gt;&gt;</span><span class="cpp1-space"> pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">i</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">producto</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">            cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Nueva cantidad: &quot;</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">            cin </span><span class="cpp1-symbol">&gt;&gt;</span><span class="cpp1-space"> pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">i</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">cantidad</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">            cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Nuevo precio: &quot;</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">            cin </span><span class="cpp1-symbol">&gt;&gt;</span><span class="cpp1-space"> pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">i</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">precio</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">            cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Pedido modificado&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">            cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">            </span><span class="cpp1-reservedword">return</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">        </span><span class="cpp1-symbol">}
+</span><span class="cpp1-space">    </span><span class="cpp1-symbol">}
+</span><span class="cpp1-space">    cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Pedido no encontrado&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+}
+
+</span><span class="cpp1-reservedword">void</span><span class="cpp1-space"> eliminarPedido</span><span class="cpp1-symbol">()</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{
+</span><span class="cpp1-space">    </span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> id</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">    cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Ingrese ID del pedido a eliminar: &quot;</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    cin </span><span class="cpp1-symbol">&gt;&gt;</span><span class="cpp1-space"> id</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">    </span><span class="cpp1-reservedword">for</span><span class="cpp1-symbol">(</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> i </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space"> i </span><span class="cpp1-symbol">&lt;</span><span class="cpp1-space"> total</span><span class="cpp1-symbol">;</span><span class="cpp1-space"> i</span><span class="cpp1-symbol">++)</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{
+</span><span class="cpp1-space">        </span><span class="cpp1-reservedword">if</span><span class="cpp1-symbol">(</span><span class="cpp1-identifier">pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">i</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">id </span><span class="cpp1-symbol">==</span><span class="cpp1-space"> id</span><span class="cpp1-symbol">)</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{
+
+</span><span class="cpp1-space">            </span><span class="cpp1-reservedword">for</span><span class="cpp1-symbol">(</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> j </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> i</span><span class="cpp1-symbol">;</span><span class="cpp1-space"> j </span><span class="cpp1-symbol">&lt;</span><span class="cpp1-space"> total</span><span class="cpp1-symbol">-</span><span class="cpp1-number">1</span><span class="cpp1-symbol">;</span><span class="cpp1-space"> j</span><span class="cpp1-symbol">++)</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{</span><span class="cpp1-space"> </span><span class="cpp1-comment">//Mueve los pedidos m&aacute;s arriba para llenar el espacio del pedido que se elimin&oacute;
+</span><span class="cpp1-space">                pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">j</span><span class="cpp1-symbol">]</span><span class="cpp1-space"> </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">j</span><span class="cpp1-symbol">+</span><span class="cpp1-number">1</span><span class="cpp1-symbol">];
+</span><span class="cpp1-space">            </span><span class="cpp1-symbol">}
+</span><span class="cpp1-space">            total</span><span class="cpp1-symbol">--;</span><span class="cpp1-space"> </span><span class="cpp1-comment">//Reduce el n&uacute;mero de pedidos
+
+</span><span class="cpp1-space">            cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Pedido eliminado exitosamente&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">            cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">            </span><span class="cpp1-reservedword">return</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">        </span><span class="cpp1-symbol">}
+</span><span class="cpp1-space">    </span><span class="cpp1-symbol">}
+</span><span class="cpp1-space">    cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Pedido no encontrado&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+}
+
+</span><span class="cpp1-reservedword">void</span><span class="cpp1-space"> reporteFinal</span><span class="cpp1-symbol">()</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{
+</span><span class="cpp1-space">    </span><span class="cpp1-reservedword">float</span><span class="cpp1-space"> totalVentas </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space"> </span><span class="cpp1-comment">//Acumula el dinero total
+
+</span><span class="cpp1-space">    </span><span class="cpp1-reservedword">for</span><span class="cpp1-symbol">(</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> i </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space"> i </span><span class="cpp1-symbol">&lt;</span><span class="cpp1-space"> total</span><span class="cpp1-symbol">;</span><span class="cpp1-space"> i</span><span class="cpp1-symbol">++)</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{
+</span><span class="cpp1-space">        totalVentas </span><span class="cpp1-symbol">+=</span><span class="cpp1-space"> pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">i</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">cantidad </span><span class="cpp1-symbol">*</span><span class="cpp1-space"> pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-identifier">i</span><span class="cpp1-symbol">].</span><span class="cpp1-identifier">precio</span><span class="cpp1-symbol">;</span><span class="cpp1-comment">//Suma el dinero de cada pedido realizado
+</span><span class="cpp1-space">    </span><span class="cpp1-symbol">}
+
+</span><span class="cpp1-space">    cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;======== REPORTE FINAL ========&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Total de pedidos: &quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> total </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Total de ventas: $&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> totalVentas </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">    cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+}
+
+</span><span class="cpp1-comment">//PROGRAMA PRINCIPAL
+</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> main</span><span class="cpp1-symbol">()</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{
+
+</span><span class="cpp1-space">    </span><span class="cpp1-comment">// 10 registros iniciales
+</span><span class="cpp1-space">    pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-number">0</span><span class="cpp1-symbol">]</span><span class="cpp1-space"> </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{</span><span class="cpp1-number">1</span><span class="cpp1-symbol">,</span><span class="cpp1-string">&quot;Juan&quot;</span><span class="cpp1-symbol">,</span><span class="cpp1-string">&quot;Cafe&quot;</span><span class="cpp1-symbol">,</span><span class="cpp1-number">1</span><span class="cpp1-symbol">,</span><span class="cpp1-float">1.50</span><span class="cpp1-symbol">};
+</span><span class="cpp1-space">    pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-number">1</span><span class="cpp1-symbol">]</span><span class="cpp1-space"> </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{</span><span class="cpp1-number">2</span><span class="cpp1-symbol">,</span><span class="cpp1-string">&quot;Luis&quot;</span><span class="cpp1-symbol">,</span><span class="cpp1-string">&quot;Capuccino&quot;</span><span class="cpp1-symbol">,</span><span class="cpp1-number">1</span><span class="cpp1-symbol">,</span><span class="cpp1-float">3.00</span><span class="cpp1-symbol">};
+</span><span class="cpp1-space">    pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-number">2</span><span class="cpp1-symbol">]</span><span class="cpp1-space"> </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{</span><span class="cpp1-number">3</span><span class="cpp1-symbol">,</span><span class="cpp1-string">&quot;Maria&quot;</span><span class="cpp1-symbol">,</span><span class="cpp1-string">&quot;Latte&quot;</span><span class="cpp1-symbol">,</span><span class="cpp1-number">3</span><span class="cpp1-symbol">,</span><span class="cpp1-float">2.50</span><span class="cpp1-symbol">};
+</span><span class="cpp1-space">    pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-number">3</span><span class="cpp1-symbol">]</span><span class="cpp1-space"> </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{</span><span class="cpp1-number">4</span><span class="cpp1-symbol">,</span><span class="cpp1-string">&quot;Jose&quot;</span><span class="cpp1-symbol">,</span><span class="cpp1-string">&quot;Te&quot;</span><span class="cpp1-symbol">,</span><span class="cpp1-number">2</span><span class="cpp1-symbol">,</span><span class="cpp1-float">1.00</span><span class="cpp1-symbol">};
+</span><span class="cpp1-space">    pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-number">4</span><span class="cpp1-symbol">]</span><span class="cpp1-space"> </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{</span><span class="cpp1-number">5</span><span class="cpp1-symbol">,</span><span class="cpp1-string">&quot;Sofia&quot;</span><span class="cpp1-symbol">,</span><span class="cpp1-string">&quot;Cafe&quot;</span><span class="cpp1-symbol">,</span><span class="cpp1-number">4</span><span class="cpp1-symbol">,</span><span class="cpp1-float">1.50</span><span class="cpp1-symbol">};
+</span><span class="cpp1-space">    pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-number">5</span><span class="cpp1-symbol">]</span><span class="cpp1-space"> </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{</span><span class="cpp1-number">6</span><span class="cpp1-symbol">,</span><span class="cpp1-string">&quot;Victor&quot;</span><span class="cpp1-symbol">,</span><span class="cpp1-string">&quot;Chocolate&quot;</span><span class="cpp1-symbol">,</span><span class="cpp1-number">3</span><span class="cpp1-symbol">,</span><span class="cpp1-float">2.00</span><span class="cpp1-symbol">};
+</span><span class="cpp1-space">    pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-number">6</span><span class="cpp1-symbol">]</span><span class="cpp1-space"> </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{</span><span class="cpp1-number">7</span><span class="cpp1-symbol">,</span><span class="cpp1-string">&quot;Mary&quot;</span><span class="cpp1-symbol">,</span><span class="cpp1-string">&quot;Capuccino&quot;</span><span class="cpp1-symbol">,</span><span class="cpp1-number">2</span><span class="cpp1-symbol">,</span><span class="cpp1-float">3.00</span><span class="cpp1-symbol">};
+</span><span class="cpp1-space">    pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-number">7</span><span class="cpp1-symbol">]</span><span class="cpp1-space"> </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{</span><span class="cpp1-number">8</span><span class="cpp1-symbol">,</span><span class="cpp1-string">&quot;Annthony&quot;</span><span class="cpp1-symbol">,</span><span class="cpp1-string">&quot;Latte&quot;</span><span class="cpp1-symbol">,</span><span class="cpp1-number">2</span><span class="cpp1-symbol">,</span><span class="cpp1-float">2.50</span><span class="cpp1-symbol">};
+</span><span class="cpp1-space">    pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-number">8</span><span class="cpp1-symbol">]</span><span class="cpp1-space"> </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{</span><span class="cpp1-number">9</span><span class="cpp1-symbol">,</span><span class="cpp1-string">&quot;Dayana&quot;</span><span class="cpp1-symbol">,</span><span class="cpp1-string">&quot;Te&quot;</span><span class="cpp1-symbol">,</span><span class="cpp1-number">1</span><span class="cpp1-symbol">,</span><span class="cpp1-float">1.00</span><span class="cpp1-symbol">};
+</span><span class="cpp1-space">    pedidos</span><span class="cpp1-symbol">[</span><span class="cpp1-number">9</span><span class="cpp1-symbol">]</span><span class="cpp1-space"> </span><span class="cpp1-symbol">=</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{</span><span class="cpp1-number">10</span><span class="cpp1-symbol">,</span><span class="cpp1-string">&quot;Ismael&quot;</span><span class="cpp1-symbol">,</span><span class="cpp1-string">&quot;Chocolate&quot;</span><span class="cpp1-symbol">,</span><span class="cpp1-number">3</span><span class="cpp1-symbol">,</span><span class="cpp1-float">2.00</span><span class="cpp1-symbol">};
+
+</span><span class="cpp1-space">    </span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> opcion</span><span class="cpp1-symbol">;</span><span class="cpp1-space"> </span><span class="cpp1-comment">//Guarda la opci&oacute;n que se escogi&oacute;
+
+</span><span class="cpp1-space">    </span><span class="cpp1-reservedword">do</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{</span><span class="cpp1-space"> </span><span class="cpp1-comment">//Repite el men&uacute; hasta que se escoja &quot;Salir&quot;
+
+</span><span class="cpp1-space">        cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;======== CAFETERIA ========&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">        cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;1. Registrar pedido&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">        cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;2. Mostrar pedidos&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">        cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;3. Buscar pedido&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">        cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;4. Modificar pedido&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">        cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;5. Eliminar pedido&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">        cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;6. Reporte final&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">        cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;7. Salir&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">        cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Seleccione una opcion: &quot;</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">        cin </span><span class="cpp1-symbol">&gt;&gt;</span><span class="cpp1-space"> opcion</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">        </span><span class="cpp1-reservedword">switch</span><span class="cpp1-symbol">(</span><span class="cpp1-identifier">opcion</span><span class="cpp1-symbol">)</span><span class="cpp1-space"> </span><span class="cpp1-symbol">{</span><span class="cpp1-space"> </span><span class="cpp1-comment">//Se ejecuta dependiendo la opci&oacute;n que se escogi&oacute;
+
+</span><span class="cpp1-space">            </span><span class="cpp1-reservedword">case</span><span class="cpp1-space"> </span><span class="cpp1-number">1</span><span class="cpp1-symbol">:
+</span><span class="cpp1-space">                registrarPedido</span><span class="cpp1-symbol">();
+</span><span class="cpp1-space">                </span><span class="cpp1-reservedword">break</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">            </span><span class="cpp1-reservedword">case</span><span class="cpp1-space"> </span><span class="cpp1-number">2</span><span class="cpp1-symbol">:
+</span><span class="cpp1-space">                mostrarPedidos</span><span class="cpp1-symbol">();
+</span><span class="cpp1-space">                </span><span class="cpp1-reservedword">break</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">            </span><span class="cpp1-reservedword">case</span><span class="cpp1-space"> </span><span class="cpp1-number">3</span><span class="cpp1-symbol">:
+</span><span class="cpp1-space">                buscarPedido</span><span class="cpp1-symbol">();
+</span><span class="cpp1-space">                </span><span class="cpp1-reservedword">break</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">            </span><span class="cpp1-reservedword">case</span><span class="cpp1-space"> </span><span class="cpp1-number">4</span><span class="cpp1-symbol">:
+</span><span class="cpp1-space">                modificarPedido</span><span class="cpp1-symbol">();
+</span><span class="cpp1-space">                </span><span class="cpp1-reservedword">break</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">            </span><span class="cpp1-reservedword">case</span><span class="cpp1-space"> </span><span class="cpp1-number">5</span><span class="cpp1-symbol">:
+</span><span class="cpp1-space">                eliminarPedido</span><span class="cpp1-symbol">();
+</span><span class="cpp1-space">                </span><span class="cpp1-reservedword">break</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">            </span><span class="cpp1-reservedword">case</span><span class="cpp1-space"> </span><span class="cpp1-number">6</span><span class="cpp1-symbol">:
+</span><span class="cpp1-space">                reporteFinal</span><span class="cpp1-symbol">();
+</span><span class="cpp1-space">                </span><span class="cpp1-reservedword">break</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">            </span><span class="cpp1-reservedword">case</span><span class="cpp1-space"> </span><span class="cpp1-number">7</span><span class="cpp1-symbol">:
+</span><span class="cpp1-space">                cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Saliendo del sistema&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">                </span><span class="cpp1-reservedword">break</span><span class="cpp1-symbol">;
+
+</span><span class="cpp1-space">            </span><span class="cpp1-reservedword">default</span><span class="cpp1-symbol">:
+</span><span class="cpp1-space">                cout </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> </span><span class="cpp1-string">&quot;Opcion invalida&quot;</span><span class="cpp1-space"> </span><span class="cpp1-symbol">&lt;&lt;</span><span class="cpp1-space"> endl</span><span class="cpp1-symbol">;
+</span><span class="cpp1-space">        </span><span class="cpp1-symbol">}
+
+</span><span class="cpp1-space">    </span><span class="cpp1-symbol">}</span><span class="cpp1-space"> </span><span class="cpp1-reservedword">while</span><span class="cpp1-symbol">(</span><span class="cpp1-identifier">opcion </span><span class="cpp1-symbol">!=</span><span class="cpp1-space"> </span><span class="cpp1-number">7</span><span class="cpp1-symbol">);</span><span class="cpp1-space"> </span><span class="cpp1-comment">//El programa se repite hasta que se escoja el 7
+
+</span><span class="cpp1-space">    </span><span class="cpp1-reservedword">return</span><span class="cpp1-space"> </span><span class="cpp1-number">0</span><span class="cpp1-symbol">;
+}
+</span></span>
+</code></pre>
+</body>
+</html>
